@@ -1,192 +1,310 @@
+$ink: #0d1226;
+$ink-2: #151b38;
+$line: #2a3366;
+$brand: #5b4df5;
+$brand-2: #8b7dff;
+$cyan: #35d6c4;
+
 .skills-section {
-    padding: 80px 5%;
-    background: #ffffff;
-    border-top: 1px solid #e5e7eb;
+  position: relative;
+  background: 
+    radial-gradient(circle at 50% 0%, rgba(91, 77, 245, 0.15) 0%, transparent 50%),
+    var(--ink);
+  color: #fff;
+  padding: 100px 0;
+  overflow: hidden;
 
-    .container {
-        max-width: 1280px;
-        margin: 0 auto;
+  // Patrón de cuadrícula sutil
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+
+  // Hacer el título más grande y llamativo
+  .sec-head {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 56px;
+    
+    h2 {
+      font-size: clamp(2.5rem, 5vw, 3.5rem); // Más grande
+      font-weight: 800;
+      color: #fff;
+      letter-spacing: -0.03em;
+
+      .highlight {
+        background: linear-gradient(90deg, var(--brand-2), var(--cyan));
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+    }
+    p {
+      color: #99a0c9;
+      font-size: 1.1rem;
+      margin-top: 12px;
+    }
+  }
+
+  .core, .chips {
+    position: relative;
+    z-index: 1;
+  }
+}
+
+// ---------- Tarjetas Core (Arriba) ----------
+.core {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-bottom: 32px;
+
+  .core-card {
+    background: linear-gradient(145deg, rgba(30, 38, 80, 0.8), rgba(21, 27, 56, 0.9));
+    border: 1px solid rgba(139, 125, 255, 0.15);
+    border-radius: 20px;
+    padding: 26px;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 4px 20px -10px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    &:hover {
+      transform: translateY(-6px);
+      border-color: rgba(139, 125, 255, 0.5);
+      box-shadow: 0 12px 30px -10px rgba(91, 77, 245, 0.4);
+
+      .icon-circle img {
+        transform: scale(1.1);
+      }
     }
 
-    .section-header {
-        text-align: center;
-        margin-bottom: 48px;
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 24px;
 
-        .section-badge {
-            display: inline-block;
-            background: #e0e7ff;
-            color: #4f46e5;
-            padding: 6px 14px;
-            border-radius: 20px;
-            font-size: 13px;
-            font-weight: 500;
-            margin-bottom: 16px;
+      // Nuevo contenedor circular
+      .icon-circle {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        overflow: hidden;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+        flex: none;
+        padding: 8px; // Un poco de padding interior para que el icono respire
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: contain;
+          border-radius: 50%;
+          // TRUCO: mix-blend-mode hace que el fondo blanco de las imágenes desaparezca
+          mix-blend-mode: screen; 
+          transition: transform 0.3s ease;
+        }
+      }
+
+      .title-text {
+        min-width: 0;
+
+        h3 {
+          font-size: 1.25rem;
+          color: #fff;
+          margin: 0 0 4px;
+          font-family: var(--display);
         }
 
-        h2 {
-            font-size: 36px;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 12px;
+        small {
+          color: #99a0c9;
+          font-size: 0.85rem;
+          line-height: 1.4;
+          display: block;
         }
-
-        p {
-            font-size: 16px;
-            color: #6b7280;
-        }
+      }
     }
 
-    .skills-grid {
-        display: flex;
-        flex-direction: column;
-        gap: 40px;
-        margin-bottom: 60px;
+    .bar-container {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
 
-        .category-group {
-            .category-title {
-                font-size: 20px;
-                font-weight: 600;
-                color: #111827;
-                margin-bottom: 20px;
-                padding-bottom: 8px;
-                border-bottom: 2px solid #4f46e5;
-                display: inline-block;
-            }
+      .bar {
+        height: 6px;
+        border-radius: 9px;
+        background: rgba(0, 0, 0, 0.4);
+        overflow: hidden;
 
-            .skills-row {
-                display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-                gap: 20px;
-            }
+        i {
+          display: block;
+          height: 100%;
+          border-radius: 9px;
+          background: linear-gradient(90deg, var(--brand, $brand), var(--cyan, $cyan));
+          transform-origin: left;
+          animation: loadBar 1.5s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+          box-shadow: 0 0 10px rgba(53, 214, 196, 0.5);
         }
+      }
+
+      .yrs {
+        font-family: var(--mono);
+        font-size: 0.8rem;
+        color: var(--cyan, $cyan);
+        text-align: right;
+      }
+    }
+  }
+}
+
+// ---------- Grupos (Abajo) - Efecto Glassmorphism ----------
+.chips {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+
+  .group {
+    background: rgba(21, 27, 56, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(139, 125, 255, 0.15);
+    border-radius: 20px;
+    padding: 24px;
+    transition: all 0.3s ease;
+
+    &:hover {
+      background: rgba(21, 27, 56, 0.6);
+      border-color: rgba(139, 125, 255, 0.4);
+      transform: translateY(-3px);
     }
 
-    .skill-card {
+    h3 {
+      font-size: 1.05rem;
+      margin-bottom: 20px;
+      color: var(--brand-2, $brand-2);
+      font-family: var(--display);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+
+      &::before {
+        content: '';
+        display: inline-block;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--cyan, $cyan);
+      }
+    }
+
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      font-size: 0.95rem;
+      color: #e6e8f8;
+
+      &:first-child {
+        border-top: none;
+      }
+
+      .group-skill-info {
         display: flex;
         align-items: center;
-        gap: 16px;
-        background: #f9fafb;
-        border: 1px solid #e5e7eb;
-        border-radius: 12px;
-        padding: 16px;
-        transition: all 0.2s;
+        gap: 14px;
 
-        &:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            border-color: #4f46e5;
+        .mini-icon {
+          width: 28px; // Un poco más grandes que antes
+          height: 28px;
+          object-fit: contain;
+          border-radius: 50%;
+          // TRUCO: Quita el fondo blanco también en los iconos pequeños
+          mix-blend-mode: screen; 
         }
+      }
 
-        .skill-logo {
-            flex-shrink: 0;
-            width: 56px;
-            height: 56px;
-            background: transparent;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 8px;
-
-            img {
-                width: 100%;
-                height: 100%;
-                object-fit: contain;
-                object-position: center;
-                transition: transform 0.2s;
-                image-rendering: -webkit-optimize-contrast;
-                image-rendering: crisp-edges;
-            }
-
-            &:hover img {
-                transform: scale(1.05);
-            }
-        }
-
-        .skill-info {
-            flex: 1;
-
-            .skill-name {
-                font-size: 16px;
-                font-weight: 600;
-                color: #111827;
-                margin-bottom: 4px;
-            }
-
-            .skill-desc {
-                font-size: 12px;
-                color: #6b7280;
-                margin-bottom: 8px;
-                line-height: 1.4;
-            }
-
-            .skill-experience {
-                .experience-badge {
-                    display: inline-block;
-                    background: #e0e7ff;
-                    color: #4f46e5;
-                    padding: 2px 8px;
-                    border-radius: 12px;
-                    font-size: 11px;
-                    font-weight: 500;
-                }
-            }
-        }
+      .yrs {
+        color: var(--cyan, $cyan);
+        font-family: var(--mono);
+        font-size: 0.75rem;
+        background: rgba(53, 214, 196, 0.1);
+        padding: 4px 10px;
+        border-radius: 6px;
+        border: 1px solid rgba(53, 214, 196, 0.2);
+      }
     }
+  }
+}
 
-    .experience-summary {
-        display: flex;
-        justify-content: center;
-        gap: 40px;
-        flex-wrap: wrap;
-        margin-top: 40px;
-        padding-top: 40px;
-        border-top: 1px solid #e5e7eb;
+// ---------- Animaciones ----------
+@keyframes loadBar {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
 
-        .summary-card {
-            text-align: center;
-            padding: 20px 30px;
-            background: #f9fafb;
-            border-radius: 12px;
-            min-width: 180px;
+.fade-up {
+  opacity: 0;
+  animation: fadeUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
 
-            .summary-number {
-                font-size: 42px;
-                font-weight: 700;
-                color: #4f46e5;
-                margin-bottom: 8px;
-            }
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
 
-            .summary-label {
-                font-size: 13px;
-                color: #6b7280;
-                line-height: 1.4;
-            }
-        }
-    }
+// ---------- Responsive ----------
+@media (max-width: 980px) {
+  .core {
+    grid-template-columns: repeat(2, 1fr);
+  }
 
-    @media (max-width: 768px) {
-        padding: 50px 5%;
+  .chips {
+    grid-template-columns: 1fr;
+  }
+}
 
-        .section-header h2 {
-            font-size: 28px;
-        }
+@media (max-width: 520px) {
+  .skills-section {
+    padding: 60px 0;
+  }
 
-        .skills-grid .category-group .skills-row {
-            grid-template-columns: 1fr;
-        }
+  .core {
+    grid-template-columns: 1fr;
+  }
+}
 
-        .experience-summary {
-            gap: 16px;
-
-            .summary-card {
-                padding: 16px 20px;
-                min-width: 140px;
-
-                .summary-number {
-                    font-size: 32px;
-                }
-            }
-        }
-    }
+@media (prefers-reduced-motion: reduce) {
+  .fade-up {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+  .core .core-card .bar-container .bar i {
+    animation: none;
+    transform: scaleX(1);
+  }
 }

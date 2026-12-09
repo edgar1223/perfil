@@ -1,5 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
 @import "ng-zorro-antd/ng-zorro-antd.min.css";
+
+:root {
+    --bg: #f5f7fa;
+    --surface: #ffffff;
+    --ink: #111827;
+    --muted: #4b5563;
+    --muted-2: #6b7280;
+    --border: #e5e7eb;
+    --primary: #4f46e5;
+    --primary-soft: #e0e7ff;
+
+    --nav-height: 64px;
+    --container-max: 1280px;
+    --container-pad: 5%;
+    --section-py: clamp(56px, 8vw, 96px);
+}
 
 * {
     margin: 0;
@@ -9,9 +24,48 @@
 
 html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
 }
 
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}
+.wrap {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 24px;
+  width: 100%; /* Asegura que ocupe todo el ancho disponible */
+}
 body {
     font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+section[id] {
+    scroll-margin-top: var(--nav-height);
+}
+
+:focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 2px;
+}
+
+main > * {
+    display: block;
+}
+
+:where(main > *:nth-child(odd)) {
+    background: var(--bg);
+}
+
+:where(main > *:nth-child(even)) {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
 }

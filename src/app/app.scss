@@ -1,26 +1,252 @@
+:host {
+    display: block;
+}
+@import "ng-zorro-antd/ng-zorro-antd.min.css";
+
+/* ============ Design tokens (del HTML nuevo) ============ */
+:root {
+  --ink: #0d1226;
+  --ink-2: #151b38;
+  --ink-3: #1e2650;
+  --line: #2a3366;
+  --paper: #f6f7fb;
+  --white: #fff;
+  --text: #1b2140;
+  --muted: #5d6486;
+  --brand: #5b4df5;
+  --brand-2: #8b7dff;
+  --cyan: #35d6c4;
+  --gold: #f5b942;
+
+  --sans: 'Inter', system-ui, sans-serif;
+  --display: 'Sora', 'Inter', system-ui, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, Consolas, monospace;
+
+  --nav-height: 68px;
+  --container-max: 1180px;
+  --container-pad: 24px;
+  --section-py: clamp(68px, 8vw, 96px);
+}
+
+/* ============ Reset ============ */
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--nav-height);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+  }
 }
 
 body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-    background: #f5f7fa;
-    color: #111827;
-    line-height: 1.5;
+  font-family: var(--sans);
+  color: var(--text);
+  background: var(--paper);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-// Remover estilos de NG ZORRO que puedan interferir
-::ng-deep {
+a {
+  color: inherit;
+  text-decoration: none;
+}
 
-    .ant-tag,
-    .ant-badge,
-    .ant-card {
-        all: unset;
-    }
+:focus-visible {
+  outline: 3px solid var(--brand-2);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+h1, h2, h3 {
+  font-family: var(--display);
+  line-height: 1.15;
+}
+
+ul {
+  list-style: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ============ Utilidades globales ============ */
+.wrap {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--container-pad);
+}
+
+/* Botones */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 10px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: 1.5px solid transparent;
+  transition: transform 0.15s, background 0.2s, border-color 0.2s;
+  cursor: pointer;
+  font-family: var(--sans);
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn-primary {
+  background: var(--brand);
+  color: #fff;
+  box-shadow: 0 8px 24px -8px rgba(91, 77, 245, 0.8);
+}
+
+.btn-primary:hover {
+  background: #6c5ff7;
+}
+
+.btn-ghost {
+  border-color: var(--line);
+  color: #e6e8f8;
+  background: transparent;
+}
+
+.btn-ghost:hover {
+  border-color: var(--brand-2);
+  background: rgba(139, 125, 255, 0.1);
+}
+
+/* Encabezados de sección */
+.sec-head {
+  max-width: 640px;
+  margin-bottom: 48px;
+}
+
+.sec-head h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.sec-head p {
+  color: var(--muted);
+  margin-top: 12px;
+  font-size: 1.05rem;
+}
+
+/* Sección oscura */
+.dark {
+  background: var(--ink);
+  color: #fff;
+}
+
+.dark .sec-head p {
+  color: #99a0c9;
+}
+
+/* Pills / chips */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.pills span {
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 4px 12px;
+  border-radius: 99px;
+  background: #ecebff;
+  color: var(--brand);
+}
+
+/* Tarjeta "fact" reutilizable */
+.fact {
+  background: var(--white);
+  border: 1px solid #e3e6f3;
+  border-radius: 14px;
+  padding: 18px 22px;
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fact span {
+  color: var(--muted);
+}
+
+.fact b {
+  text-align: right;
+}
+
+/* Etiqueta con línea */
+.label {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 24px;
+  font-family: var(--display);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.label::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #d9dcf0;
+}
+
+/* Secciones */
+section {
+  padding: var(--section-py) 0;
+}
+
+/* Ajuste: el hero no debe tener el padding genérico de section */
+app-home > section {
+  padding: 0;
+}
+
+/* El bloque principal en columna */
+main > * {
+  display: block;
+}
+
+/* ============ Print (CV) ============ */
+@media print {
+  app-navbar,
+  .cta,
+  app-contact,
+  footer {
+    display: none !important;
+  }
+
+  body {
+    background: #fff;
+  }
+
+  section {
+    padding: 28px 0;
+    break-inside: avoid;
+  }
+
+  .dark {
+    background: #fff !important;
+    color: #000 !important;
+  }
 }

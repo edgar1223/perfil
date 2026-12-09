@@ -1,83 +1,224 @@
-.navbar {
-    position: fixed;
-    top: 0;
+$ink: #0d1226;
+$line: #2a3366;
+$brand: #5b4df5;
+$brand-2: #8b7dff;
+$cyan: #35d6c4;
+
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(13, 18, 38, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line, $line);
+  transition: background 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+
+  &.scrolled {
+    background: rgba(13, 18, 38, 0.96);
+    box-shadow: 0 4px 16px -8px rgba(0, 0, 0, 0.5);
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: var(--nav-height, 68px);
+  }
+
+  .logo {
+    font-family: var(--display, 'Sora', sans-serif);
+    font-weight: 800;
+    font-size: 1.35rem;
+    color: #fff;
+    text-decoration: none;
+
+    i {
+      color: var(--cyan, $cyan);
+      font-style: normal;
+    }
+  }
+
+  .desktop-menu {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+
+    a {
+      position: relative;
+      color: #b9bfe0;
+      font-size: 0.92rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 6px 0;
+      transition: color 0.2s ease;
+
+      &::after {
+        content: '';
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -2px;
+        height: 2px;
+        border-radius: 2px;
+        background: var(--cyan, $cyan);
+        transform: scaleX(0);
+        transition: transform 0.25s ease;
+      }
+
+      &:hover {
+        color: #fff;
+      }
+
+      &.active {
+        color: #fff;
+
+        &::after {
+          transform: scaleX(1);
+        }
+      }
+    }
+  }
+
+  .cta {
+    font-size: 0.9rem;
+    padding: 10px 18px;
+  }
+
+  .menu-toggle {
+    display: none;
+    background: transparent;
+    border: 1.5px solid var(--line, $line);
+    border-radius: 10px;
+    color: #fff;
+    padding: 8px 10px;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      border-color: var(--brand-2, $brand-2);
+      background: rgba(139, 125, 255, 0.1);
+    }
+  }
+
+  // Barra de progreso de lectura
+  .progress {
+    position: absolute;
     left: 0;
     right: 0;
-    background: white;
-    border-bottom: 1px solid #e5e7eb;
-    z-index: 1000;
+    bottom: -1px;
+    height: 2px;
+    overflow: hidden;
+    opacity: 0;
+    transition: opacity 0.25s ease;
 
-    .nav-container {
-        max-width: 1280px;
-        margin: 0 auto;
-        padding: 16px 5%;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
+    span {
+      display: block;
+      height: 100%;
+      background: var(--brand, $brand);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+  }
+
+  &.scrolled .progress {
+    opacity: 1;
+  }
+
+  a:focus-visible,
+  button:focus-visible {
+    outline: 3px solid var(--brand-2, $brand-2);
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+
+  @media (max-width: 900px) {
+    .desktop-menu,
+    .nav-inner > .cta {
+      display: none;
     }
 
-    .logo {
-        cursor: pointer;
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+  }
+}
 
-        h2 {
-            font-size: 24px;
-            font-weight: 700;
-            color: #111827;
-            margin: 0;
+// ---- Drawer móvil ----
+.drawer-logo {
+  font-family: var(--display, 'Sora', sans-serif);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: #fff;
 
-            span {
-                color: #4f46e5;
-            }
-        }
+  i {
+    color: var(--cyan, $cyan);
+    font-style: normal;
+  }
+}
+
+// El drawer de ng-zorro usa fondo blanco por defecto;
+// lo adaptamos al tema oscuro.
+:host ::ng-deep .ant-drawer-content {
+  background: #0d1226;
+}
+
+:host ::ng-deep .ant-drawer-header {
+  background: #0d1226;
+  border-bottom: 1px solid #2a3366;
+}
+
+:host ::ng-deep .ant-drawer-close {
+  color: #b9bfe0;
+}
+
+.mobile-nav-items {
+  list-style: none;
+  margin: 0 0 24px;
+  padding: 0;
+
+  li + li {
+    margin-top: 4px;
+  }
+
+  a {
+    display: flex;
+    align-items: center;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-weight: 500;
+    color: #b9bfe0;
+    text-decoration: none;
+    border-radius: 10px;
+    transition: background 0.2s ease, color 0.2s ease;
+
+    &:hover {
+      background: rgba(139, 125, 255, 0.1);
+      color: #fff;
     }
 
-    .desktop-menu {
-        ul {
-            display: flex;
-            gap: 32px;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-
-            li {
-                a {
-                    cursor: pointer;
-                    text-decoration: none;
-                    color: #4b5563;
-                    font-size: 14px;
-                    font-weight: 500;
-                    transition: color 0.2s;
-
-                    i {
-                        margin-right: 6px;
-                    }
-
-                    &:hover {
-                        color: #4f46e5;
-                    }
-                }
-            }
-        }
+    &.active {
+      background: rgba(91, 77, 245, 0.15);
+      color: var(--cyan, $cyan);
+      font-weight: 600;
     }
 
-    .mobile-menu {
-        display: none;
-
-        button {
-            background: none;
-            border: none;
-            font-size: 24px;
-            cursor: pointer;
-        }
+    &:focus-visible {
+      outline: 3px solid var(--brand-2, $brand-2);
+      outline-offset: 2px;
     }
+  }
+}
 
-    @media (max-width: 768px) {
-        .desktop-menu {
-            display: none;
-        }
-
-        .mobile-menu {
-            display: block;
-        }
-    }
+.cta-block {
+  display: flex;
+  justify-content: center;
+  width: 100%;
+  padding: 12px 18px;
+  font-size: 15px;
+  font-weight: 600;
 }

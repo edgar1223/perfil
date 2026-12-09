@@ -1,89 +1,89 @@
-<section id="home" class="hero-section">
-    <div class="hero-container">
-        <div class="hero-grid">
-            <!-- Columna izquierda - Información -->
-            <div class="hero-content">
-                <span class="badge">Desarrollador Full Stack</span>
+<section class="hero" id="home">
+  <div class="wrap hero-grid">
+    <!-- Columna izquierda -->
+    <div class="hero-content">
+      <span class="tag fade-up" style="--delay: 0.1s">
+        <b></b>
+        {{ title }}
+      </span>
 
-                <h1 class="name">
-                    Edgar David <span class="highlight">Jiménez Jijón</span>
-                </h1>
+      <h1 class="fade-up" style="--delay: 0.2s">{{ name }}</h1>
+      <h2 class="role fade-up" style="--delay: 0.3s">{{ role }}</h2>
 
-                <div class="title-container">
-                    <h2>Ingeniero en Sistemas Computacionales</h2>
-                </div>
+      <p class="lead fade-up" style="--delay: 0.4s">{{ description }}</p>
 
-                <p class="description">
-                    {{ description }}
-                </p>
+      <div class="cta fade-up" style="--delay: 0.5s">
+        <a class="btn btn-primary" href="#contact" (click)="onContact($event)">
+          Contáctame
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 12h14M12 5l7 7-7 7"/>
+          </svg>
+        </a>
+      <a class="btn btn-ghost" href="/CV_Edgar_Jimenez_Jijon.pdf" download="CV_Edgar_Jimenez_Jijon.pdf">
+  Descargar CV
+</a>
+        <a class="btn btn-ghost" [href]="githubUrl" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
+          </svg>
+          GitHub
+        </a>
+        <a class="btn btn-ghost" [href]="linkedinUrl" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+            <rect x="2" y="9" width="4" height="12" />
+            <circle cx="4" cy="4" r="2" />
+          </svg>
+          LinkedIn
+        </a>
+      </div>
 
-                <!-- Reconocimientos -->
-                <div class="achievements-section">
-                    <h3>Reconocimientos</h3>
-                    <div class="achievement-list">
-                        <div *ngFor="let achievement of achievements" class="achievement-item">
-                            <span class="achievement-icon">🏅</span>
-                            <span>{{ achievement }}</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Botones de acción -->
-                <div class="action-buttons">
-                    <button class="btn btn-primary" (click)="downloadCV()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-                            <polyline points="7 10 12 15 17 10" />
-                            <line x1="12" y1="15" x2="12" y2="3" />
-                        </svg>
-                        Descargar CV
-                    </button>
-                    <button class="btn btn-secondary" (click)="openGitHub()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path
-                                d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
-                        </svg>
-                        GitHub
-                    </button>
-                    <button class="btn btn-secondary" (click)="openLinkedIn()">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
-                            stroke-width="2">
-                            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                            <rect x="2" y="9" width="4" height="12" />
-                            <circle cx="4" cy="4" r="2" />
-                        </svg>
-                        LinkedIn
-                    </button>
-                </div>
-            </div>
-
-            <!-- Columna derecha - Perfil y stats -->
-            <div class="hero-sidebar">
-                <!-- Avatar -->
-                <div class="profile-card">
-                    <div class="avatar-wrapper">
-                        <img src="/perfil.jpeg" alt="Edgar Jiménez" class="profile-image" />
-                    </div>
-                    <div class="availability">
-                        <span class="status-dot"></span>
-                        Disponible para trabajo
-                    </div>
-                </div>
-
-                <!-- Stats profesionales -->
-                <div class="stats-grid">
-                    <div class="stat-box">
-                        <div class="stat-number">2+</div>
-                        <div class="stat-label">Años de experiencia</div>
-                    </div>
-                    <div class="stat-box">
-                        <div class="stat-number">10+</div>
-                        <div class="stat-label">Proyectos completados</div>
-                    </div>
-                </div>
-            </div>
-        </div>
+      <div class="stats fade-up" style="--delay: 0.6s">
+        @for (stat of stats; track stat.label) {
+          <div>
+            <strong>{{ stat.value }}</strong>
+            <span>{{ stat.label }}</span>
+          </div>
+        }
+      </div>
     </div>
+
+    <!-- Columna derecha: API card -->
+    <figure class="api fade-up" style="--delay: 0.4s" aria-label="Resumen del perfil presentado como respuesta de una API">
+      <div class="api-head">
+        <div class="avatar">
+          <img src="/perfil.jpeg" [alt]="shortName" width="52" height="52" fetchpriority="high" (error)="onAvatarError($event)" />
+        </div>
+        <div class="who">
+          <h3>{{ shortName }}</h3>
+          <small>{{ role }}</small>
+        </div>
+        <span class="avail">
+          <b></b>
+          Disponible para trabajo
+        </span>
+      </div>
+
+      <div class="api-bar">
+        <span><b>GET</b> /api/v1/developers/edgar</span>
+        <em>200 OK</em>
+      </div>
+
+      <pre class="code"><span class="p">&#123;</span>
+  <span class="k">"name"</span><span class="p">: </span><span class="s">"{{ shortName }}"</span><span class="p">,</span>
+  <span class="k">"role"</span><span class="p">: </span><span class="s">"{{ role }}"</span><span class="p">,</span>
+  <span class="k">"stack"</span><span class="p">: [</span>@for (item of apiStack; track item) {<span class="s">"{{ item }}"</span>@if (!$last) {<span class="p">, </span>}}<span class="p">],</span>
+  <span class="k">"data"</span><span class="p">: [</span>@for (item of apiData; track item) {<span class="s">"{{ item }}"</span>@if (!$last) {<span class="p">, </span>}}<span class="p">],</span>
+  <span class="k">"experience_years"</span><span class="p">: </span><span class="n">{{ experienceYears }}</span><span class="p">,</span>
+  <span class="k">"projects"</span><span class="p">: </span><span class="n">{{ projects }}</span><span class="p">,</span>
+  <span class="k">"awards"</span><span class="p">: [</span>
+    @for (award of awards; track award) {
+      <span class="s">"{{ award }}"</span>@if (!$last) {<span class="p">,</span>}
+    }
+  <span class="p">],</span>
+  <span class="k">"location"</span><span class="p">: </span><span class="s">"{{ location }}"</span><span class="p">,</span>
+  <span class="k">"available"</span><span class="p">: </span><span class="b">true</span>
+<span class="p">&#125;</span></pre>
+    </figure>
+  </div>
 </section>

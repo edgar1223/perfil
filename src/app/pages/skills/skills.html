@@ -1,57 +1,52 @@
-<section id="skills" class="skills-section">
-  <div class="container">
-    <!-- Encabezado -->
-    <div class="section-header">
-      <span class="section-badge">Tecnologías</span>
-      <h2>Stack Tecnológico</h2>
-      <p>Herramientas y tecnologías que utilizo en mi día a día</p>
+<section class="skills-section" id="skills">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Stack <span class="highlight">tecnológico</span></h2>
+      <p>El backend es mi base. Frontend, datos y DevOps completan el ciclo.</p>
     </div>
 
-    <!-- Grid de habilidades por categoría -->
-    <div class="skills-grid">
-      <div class="category-group" *ngFor="let category of categories">
-        <h3 class="category-title">{{ category }}</h3>
-        <div class="skills-row">
-          <div
-            class="skill-card"
-            *ngFor="let skill of getSkillsByCategory(category)"
-          >
-            <div class="skill-logo">
-              <img
-                [src]="skill.imageUrl"
-                [alt]="skill.name"
-                (error)="handleImageError($event)"
-              />
+    <!-- Core: especialidad backend -->
+    <div class="core">
+      @for (skill of core; track skill.name; let i = $index) {
+        <article class="core-card fade-up" [style.animation-delay]="(i * 0.1) + 's'">
+          <div class="card-header">
+            <div class="icon-circle">
+              <img [src]="skill.imageUrl" [alt]="skill.name" (error)="onImageError($event)" />
             </div>
-            <div class="skill-info">
-              <h4 class="skill-name">{{ skill.name }}</h4>
-              <p class="skill-desc">{{ skill.description }}</p>
-              <div class="skill-experience">
-                <span class="experience-badge">
-                  {{ skill.yearsOfExperience }}
-                  {{ skill.yearsOfExperience === 1 ? "año" : "años" }}
-                </span>
-              </div>
+            <div class="title-text">
+              <h3>{{ skill.name }}</h3>
+              <small>{{ skill.description }}</small>
             </div>
           </div>
-        </div>
-      </div>
+          
+          <div class="bar-container">
+            <div class="bar">
+              <i [style.width.%]="percent(skill.yearsOfExperience)" [style.animation-delay]="(i * 0.1 + 0.3) + 's'"></i>
+            </div>
+            <span class="yrs">{{ formatYears(skill.yearsOfExperience) }}</span>
+          </div>
+        </article>
+      }
     </div>
 
-    <!-- Resumen de experiencia -->
-    <div class="experience-summary">
-      <div class="summary-card">
-        <div class="summary-number">3+</div>
-        <div class="summary-label">Años de experiencia<br />en desarrollo</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-number">10+</div>
-        <div class="summary-label">Proyectos<br />completados</div>
-      </div>
-      <div class="summary-card">
-        <div class="summary-number">12</div>
-        <div class="summary-label">Tecnologías<br />dominadas</div>
-      </div>
+    <!-- Resto del stack en 3 grupos -->
+    <div class="chips">
+      @for (group of groups; track group.title; let i = $index) {
+        <div class="group fade-up" [style.animation-delay]="(0.4 + i * 0.1) + 's'">
+          <h3>{{ group.title }}</h3>
+          <ul>
+            @for (skill of group.skills; track skill.name) {
+              <li>
+                <div class="group-skill-info">
+                  <img [src]="skill.imageUrl" [alt]="skill.name" class="mini-icon" (error)="onImageError($event)" />
+                  <span class="name">{{ skill.name }}</span>
+                </div>
+                <span class="yrs">{{ formatYears(skill.yearsOfExperience) }}</span>
+              </li>
+            }
+          </ul>
+        </div>
+      }
     </div>
   </div>
 </section>

@@ -1,0 +1,41 @@
+<section id="experience">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Experiencia <span class="highlight">profesional</span></h2>
+      <p>Empresas donde he aportado desarrollo backend.</p>
+    </div>
+
+    <div class="timeline">
+      @for (job of jobs; track job.company + job.period; let i = $index) {
+        <article class="job reveal" [style.animation-delay]="(i * 0.15) + 's'">
+          <div class="timeline-dot"></div>
+          
+          <header>
+            <div class="header-left">
+              <h3>{{ job.role }}</h3>
+              <div class="co">
+                <span class="company-name">{{ job.company }}</span>
+              </div>
+            </div>
+            <span class="date">{{ job.period }}</span>
+          </header>
+
+          <ul>
+            @for (item of job.bullets; track item) {
+              <li>
+                <span class="bullet"></span>
+                {{ item }}
+              </li>
+            }
+          </ul>
+
+          <div class="pills">
+            @for (tech of job.stack; track tech) {
+              <span class="pill">{{ tech }}</span>
+            }
+          </div>
+        </article>
+      }
+    </div>
+  </div>
+</section>

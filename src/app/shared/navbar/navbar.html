@@ -1,38 +1,91 @@
-<nav class="navbar">
-  <div class="nav-container">
-    <div class="logo" (click)="scrollTo('home')">
-      <h2>EDJ<span>.</span></h2>
-    </div>
-    
-    <div class="desktop-menu">
-      <ul>
-        <li *ngFor="let item of menuItems">
-          <a (click)="scrollTo(item.link)">
-            <i nz-icon [nzType]="item.icon"></i>
+<header class="nav" [class.scrolled]="scrolled()">
+  <div class="wrap nav-inner">
+    <a
+      href="#home"
+      class="logo"
+      aria-label="EDJ, ir al inicio"
+      (click)="onNavigate($event, 'home')"
+    >
+      EDJ<i>.</i>
+    </a>
+
+    <ul class="desktop-menu" aria-label="Navegación principal">
+      @for (item of menuItems; track item.link) {
+        <li>
+          <a
+            href="#{{ item.link }}"
+            [class.active]="activeSection() === item.link"
+            [attr.aria-current]="activeSection() === item.link ? 'true' : null"
+            (click)="onNavigate($event, item.link)"
+          >
             {{ item.label }}
           </a>
         </li>
-      </ul>
-    </div>
-    
-    <div class="mobile-menu">
-      <button nz-button nzType="text" (click)="isVisible = true">
-        <i nz-icon nzType="menu"></i>
-      </button>
-      
-      <nz-drawer
-        [nzVisible]="isVisible"
-        nzPlacement="right"
-        (nzOnClose)="isVisible = false">
-        <ul class="mobile-nav-items">
-          <li *ngFor="let item of menuItems">
-            <a (click)="scrollTo(item.link)">
-              <i nz-icon [nzType]="item.icon"></i>
-              {{ item.label }}
-            </a>
-          </li>
-        </ul>
-      </nz-drawer>
-    </div>
+      }
+    </ul>
+
+    <a
+      class="btn btn-primary cta"
+      href="#contact"
+      (click)="onNavigate($event, 'contact')"
+    >
+      Contáctame
+    </a>
+
+    <button
+      class="menu-toggle"
+      type="button"
+      aria-label="Abrir menú"
+      [attr.aria-expanded]="isVisible()"
+      (click)="isVisible.set(true)"
+    >
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+        <line x1="3" y1="6" x2="21" y2="6" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="3" y1="18" x2="21" y2="18" />
+      </svg>
+    </button>
   </div>
-</nav>
+
+  <div class="progress" aria-hidden="true">
+    <span [style.transform]="'scaleX(' + progress() + ')'"></span>
+  </div>
+</header>
+
+<nz-drawer
+  [nzVisible]="isVisible()"
+  nzPlacement="right"
+  [nzWidth]="288"
+  [nzTitle]="drawerTitle"
+  [nzBodyStyle]="{ padding: '8px 16px 24px' }"
+  (nzOnClose)="isVisible.set(false)"
+>
+  <ng-container *nzDrawerContent>
+    <ul class="mobile-nav-items">
+      @for (item of menuItems; track item.link) {
+        <li>
+          <a
+            href="#{{ item.link }}"
+            [class.active]="activeSection() === item.link"
+            [attr.aria-current]="activeSection() === item.link ? 'true' : null"
+            (click)="onNavigate($event, item.link)"
+          >
+            {{ item.label }}
+          </a>
+        </li>
+      }
+    </ul>
+
+    <a
+      class="btn btn-primary cta-block"
+      href="#contact"
+      (click)="onNavigate($event, 'contact')"
+    >
+      Contáctame
+    </a>
+  </ng-container>
+</nz-drawer>
+
+<ng-template #drawerTitle>
+  <span class="drawer-logo">EDJ<i>.</i></span>
+</ng-template>

@@ -6,7 +6,9 @@ import { Footer } from './shared/footer/footer';
 import { Home } from './pages/home/home';
 import { About } from './pages/about/about';
 import { Skills } from './pages/skills/skills';
+import { Experience } from './pages/experience/experience';
 import { Projects } from './pages/projects/projects';
+import { Education } from './pages/education/education';
 import { Contact } from './pages/contact/contact';
 
 @Component({
@@ -17,10 +19,12 @@ import { Contact } from './pages/contact/contact';
     Home,
     About,
     Skills,
+    Experience,
     Projects,
-    Contact
+    Education,
+    Contact,
   ],
   templateUrl: './app.html',
-  styleUrl: './app.scss'
+  styleUrl: './app.scss',
 })
 export class App {}

@@ -1,0 +1,191 @@
+$ink: #0d1226;
+$brand: #5b4df5;
+$brand-2: #8b7dff;
+$cyan: #35d6c4;
+
+.contact-section {
+  position: relative;
+  // Fondo oscuro idéntico a las otras secciones
+  background: 
+    radial-gradient(circle at 50% 50%, rgba(91, 77, 245, 0.15) 0%, transparent 60%),
+    var(--ink);
+  padding: 140px 0 120px;
+  overflow: hidden;
+  text-align: center;
+  // FORZAMOS EL COLOR BLANCO AQUÍ
+  color: #ffffff;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+  }
+}
+
+.cta-container {
+  position: relative;
+  z-index: 1;
+  max-width: 850px;
+  margin: 0 auto;
+  padding: 0 24px;
+
+  .glow-bg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(91, 77, 245, 0.4) 0%, transparent 70%);
+    filter: blur(60px);
+    pointer-events: none;
+    z-index: -1;
+  }
+
+ 
+
+  p {
+    // Color lila claro para que se lea bien sobre el fondo oscuro
+    color: #b9bfe0;
+    font-size: 1.15rem;
+    max-width: 520px;
+    margin: 0 auto 48px;
+    line-height: 1.6;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 16px;
+
+    .btn {
+      font-size: 0.95rem;
+      padding: 14px 28px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      // Quitamos estilos de enlaces por defecto
+      text-decoration: none; 
+
+      svg {
+        transition: transform 0.2s ease;
+      }
+
+      &:hover svg {
+        transform: scale(1.1) rotate(-5deg);
+      }
+    }
+
+    // El botón principal (Enviar correo)
+    .btn-primary {
+      background: var(--brand);
+      color: #ffffff;
+      border: 1px solid var(--brand);
+      box-shadow: 0 8px 24px -8px rgba(91, 77, 245, 0.8);
+      
+      &:hover {
+        background: #6c5ff7;
+        transform: translateY(-2px);
+      }
+    }
+
+    // Botones secundarios (CV, GitHub, LinkedIn)
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #e6e8f8;
+
+      &:hover {
+        background: rgba(255, 255, 255, 0.08);
+        border-color: var(--brand-2);
+        color: #ffffff;
+        transform: translateY(-2px);
+      }
+    }
+  }
+}
+
+// ---------- Animaciones ----------
+.reveal {
+  opacity: 0;
+  animation: revealUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px) scale(0.98);
+    filter: blur(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+// ---------- Responsive ----------
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 100px 0 80px;
+  }
+
+  .cta-container {
+    h2 {
+      font-size: 2rem;
+    }
+    
+    p {
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+
+      .btn {
+        width: 100%;
+        max-width: 300px;
+        justify-content: center;
+      }
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    animation: none;
+    opacity: 1;
+    transform: none;
+    filter: none;
+  }
+}
+  h2 {
+    font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+    color: #ffffff; // Aseguramos que el texto base sea blanco
+
+    .highlight {
+      // Usamos un color sólido brillante en lugar de gradiente para garantizar visibilidad
+      color: var(--cyan);
+      // O si prefieres el gradiente, usa esto SIN el filter drop-shadow:
+      /*
+      background: linear-gradient(90deg, var(--brand-2), var(--cyan));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      */
+    }
+  }

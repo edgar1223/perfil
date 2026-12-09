@@ -1,71 +1,81 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { NzAvatarModule } from 'ng-zorro-antd/avatar';
-import { NzBadgeModule } from 'ng-zorro-antd/badge';
-import { NzCardModule } from 'ng-zorro-antd/card';
-import { NzGridModule } from 'ng-zorro-antd/grid';
-import { NzTagModule } from 'ng-zorro-antd/tag';
-import { NzButtonModule } from 'ng-zorro-antd/button';
-import { NzIconModule } from 'ng-zorro-antd/icon';
+
+interface Stat {
+  value: string;
+  label: string;
+}
 
 @Component({
   selector: 'app-home',
   templateUrl: './home.html',
   styleUrls: ['./home.scss'],
-  imports: [
-    CommonModule, // 👈 IMPORTANTE: Para *ngFor, *ngIf, etc.
-    NzAvatarModule,
-    NzBadgeModule,
-    NzCardModule,
-    NzGridModule,
-    NzTagModule,
-    NzButtonModule,
-    NzIconModule,
-  ],
 })
 export class Home {
-  name = 'Edgar David Jiménez Jijón';
-  title = 'Ingeniero en Sistemas Computacionales';
-  specialty = 'Full Stack Developer';
+  readonly name = 'Edgar David Jiménez Jijón';
+  readonly shortName = 'Edgar Jiménez';
+  readonly title = 'Ingeniero en Sistemas Computacionales';
+  readonly role = 'Desarrollador Backend';
 
-  description = `Soy un desarrollador web especializado en tecnologías backend y frontend, 
-  con experiencia sólida en Java, Angular, Django y Spring Boot. Me he enfocado en construir 
-  aplicaciones empresariales escalables y seguras, integrando interfaces dinámicas y backend robustos.`;
+  readonly description =
+    'Diseño y construyo APIs REST, microservicios y sistemas empresariales con Java, ' +
+    'Spring Boot y Django: seguros, escalables y listos para producción. También desarrollo ' +
+    'interfaces con Angular para entregar soluciones completas.';
 
-  achievements = [
-    'Medalla de Plata - Infomatrix Regional Oaxaca 2025',
-    'Medalla de Plata - Infomatrix Nacional 2025',
-    'Sistema de Gestión de Archivos premiado',
+  readonly apiStack = ['Java', 'Spring Boot', 'Django'];
+  readonly apiData = ['PostgreSQL', 'Redis'];
+  readonly experienceYears = 3;
+  readonly projects = 10;
+  
+  // Actualizado a 2024 según tu CV
+  readonly awards = [
+    'Medalla de Plata - Infomatrix Regional Oaxaca 2024',
+    'Medalla de Plata - Infomatrix Nacional 2024',
+  ];
+  
+  readonly location = 'Oaxaca de Juárez, México';
+
+  readonly stats: Stat[] = [
+    { value: '3+', label: 'años de experiencia' },
+    { value: '10+', label: 'proyectos entregados' },
+    { value: '2', label: 'medallas de plata' },
   ];
 
-  location = 'Oaxaca de Juárez, Oax., México';
-  email = 'dgr36877@gmail.com';
-  phone = '+52 (951) 453 6178';
+  readonly cvUrl = '/CV_Edgar Jimenez Jijon.pdf'; // Asegúrate de que este sea el nombre exacto de tu archivo en la carpeta public
+  readonly cvFileName = 'CV_Edgar_Jimenez_Jijon.pdf';
+  readonly githubUrl = 'https://github.com/edgar1223';
+  readonly linkedinUrl = 'https://www.linkedin.com/in/edgar-david-jim%C3%A9nez-jij%C3%B3n-4290a71b9/';
+  readonly email = 'dgr36877@gmail.com';
+  readonly phone = '+52 (951) 453 6178';
 
-  // Método para descargar CV
-  downloadCV() {
-    // Ruta del archivo en la carpeta public
-    const cvPath = '/CV_Edgar David Jimenez Jijon.pdf'; // Ajusta el nombre de tu archivo
-
-    // Crear un enlace temporal para descargar
-    const link = document.createElement('a');
-    link.href = cvPath;
-    link.download = 'CV_Edgar_Jimenez_Jijon.pdf'; // Nombre del archivo al descargar
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
+  onContact(event: Event): void {
+    event.preventDefault();
+    const el = document.getElementById('contact');
+    if (!el) return;
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    el.scrollIntoView({
+      behavior: reduceMotion ? 'auto' : 'smooth',
+      block: 'start',
+    });
   }
 
-  // Método para abrir GitHub
-  openGitHub() {
-    window.open('https://github.com/edgar1223', '_blank');
+  onAvatarError(event: Event): void {
+    const img = event.target as HTMLImageElement;
+    img.style.display = 'none';
+    img.parentElement?.classList.add('avatar-fallback');
   }
+  downloadCV(): void {
+  // Ruta del archivo en la carpeta public
+  const fileUrl = '/CV_Edgar Jimenez Jijon.pdf';
+  const fileName = 'CV_Edgar_Jimenez_Jijon.pdf';
 
-  // Método para abrir LinkedIn
-  openLinkedIn() {
-    window.open(
-      'https://www.linkedin.com/in/edgar-david-jim%C3%A9nez-jij%C3%B3n-4290a71b9/',
-      '_blank',
-    );
-  }
+  // Crear un enlace temporal
+  const link = document.createElement('a');
+  link.href = fileUrl;
+  link.download = fileName; // Fuerza la descarga con este nombre
+  
+  // Añadirlo al DOM, hacer clic y removerlo
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+}
 }
