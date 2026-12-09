@@ -1,14 +1,8 @@
-// Antes (con ~):
-// @import '~ng-zorro-antd/style/index.min.css';
-// @import '~ng-zorro-antd/button/style/index.min.css';
-// @import '~ng-zorro-antd/drawer/style/index.min.css';
-// @import '~ng-zorro-antd/icon/style/index.min.css';
-
-// Ahora (sin ~):
-@import 'ng-zorro-antd/style/index.min.css';
-@import 'ng-zorro-antd/button/style/index.min.css';
-@import 'ng-zorro-antd/drawer/style/index.min.css';
-@import 'ng-zorro-antd/icon/style/index.min.css';
+/* Importa solo lo que necesitas de NG-ZORRO usando rutas relativas reales */
+@import '../node_modules/ng-zorro-antd/style/index.min.css';
+@import '../node_modules/ng-zorro-antd/button/style/index.min.css';
+@import '../node_modules/ng-zorro-antd/drawer/style/index.min.css';
+@import '../node_modules/ng-zorro-antd/icon/style/index.min.css';
 :root {
     --bg: #f5f7fa;
     --surface: #ffffff;
